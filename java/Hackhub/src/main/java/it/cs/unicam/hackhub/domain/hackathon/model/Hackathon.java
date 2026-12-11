@@ -206,4 +206,26 @@ public class Hackathon {
                 this
         );
     }
+// =====================================
+    // Team methods
+    // =====================================
+
+    public void removeTeam(Team team) {
+        this.teams.remove(team);
+        this.submissions.remove(team);
+    }
+
+    // =====================================
+    // Staff methods
+    // =====================================
+
+    public boolean isOrganizer(String staffEmail) {
+        return this.organizer != null && this.organizer.getEmail().equals(staffEmail);
+    }
+
+    public boolean isMentor(String staffEmail) {
+        return this.mentors != null &&
+                this.mentors.stream().anyMatch(m -> m.getEmail().equals(staffEmail));
+    }
+
 }
