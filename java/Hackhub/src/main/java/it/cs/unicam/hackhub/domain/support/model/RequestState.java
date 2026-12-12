@@ -7,4 +7,4 @@ public enum RequestState {
         DECLINED,
         CANCELLED
     }
-}
+
