@@ -57,6 +57,7 @@
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/domain/utils/repository/FindWhereIsStaff.java
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/domain/utils/repository/Save.java
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/infrastructure/calendar/CalendarAdapter.java
+/Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/infrastructure/config/DataInitializer.java
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/infrastructure/persistence/JpaHackathonRepository.java
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/infrastructure/persistence/JpaInvitationRepository.java
 /Users/leonardocostantini/Downloads/Hackhub/java/Hackhub/src/main/java/it/cs/unicam/hackhub/infrastructure/persistence/JpaReportRepository.java

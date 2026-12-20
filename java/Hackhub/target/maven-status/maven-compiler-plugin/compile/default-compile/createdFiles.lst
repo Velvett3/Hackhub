@@ -7,6 +7,7 @@ it/cs/unicam/hackhub/domain/hackathon/model/state/HackathonStatus.class
 it/cs/unicam/hackhub/presentation/dto/request/CreateSupportRequest.class
 it/cs/unicam/hackhub/presentation/controller/InvitationController.class
 it/cs/unicam/hackhub/application/hackathon/SupportRequestHandlerImp.class
+it/cs/unicam/hackhub/infrastructure/config/DataInitializer.class
 it/cs/unicam/hackhub/domain/hackathon/repository/HackathonRepository.class
 it/cs/unicam/hackhub/domain/team/model/Team.class
 it/cs/unicam/hackhub/application/dto/response/TokenResponse.class

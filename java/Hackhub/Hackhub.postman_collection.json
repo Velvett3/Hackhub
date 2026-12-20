@@ -1,0 +1,423 @@
+{
+  "info": {
+    "name": "Hackhub API - Demo Esame",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Collection REST per testare gli endpoint principali di Hackhub (autenticazione Basic Auth, gestione Hackathon, Inviti, Supporto e Segnalazioni).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Hackathon",
+      "item": [
+        {
+          "name": "1.1 Lista Hackathon Pubblici (No Auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons/public",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons", "public"]
+            }
+          }
+        },
+        {
+          "name": "1.2 Crea Nuovo Hackathon (Organizer)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "organizer@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Unicam AI Challenge 2027\",\n  \"location\": \"Camerino - Polo Lodovici\",\n  \"subscriptionDeadline\": \"2027-05-10\",\n  \"startDate\": \"2027-05-15\",\n  \"endDate\": \"2027-05-17\",\n  \"maxTeamSize\": 4,\n  \"requirements\": \"Progetto open-source con repository GitHub e demo funzionante.\",\n  \"prize\": 1500.0,\n  \"judgeEmail\": \"judge@hackhub.it\",\n  \"mentorsEmails\": [\"mentor1@hackhub.it\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons"]
+            }
+          }
+        },
+        {
+          "name": "1.3 Dettagli Hackathon #1",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "organizer@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons", "1"]
+            }
+          }
+        },
+        {
+          "name": "1.4 Hackathon Assegnati allo Staff (Mentor 1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "mentor1@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons/assigned",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons", "assigned"]
+            }
+          }
+        },
+        {
+          "name": "1.5 Aggiungi Mentore Extra (Organizer)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "organizer@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mentorsEmails\": [\"mentor2@hackhub.it\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons/1/mentors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons", "1", "mentors"]
+            }
+          }
+        },
+        {
+          "name": "1.6 Dichiara Vincitore e Trasferisci Premio (Organizer)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "organizer@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamName\": \"OcarinaDevs\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons/1/winner",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons", "1", "winner"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Inviti Team",
+      "item": [
+        {
+          "name": "2.1 Invita Utente nel Team (Alice -> Bob)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "alice@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userEmail\": \"bob@studenti.unicam.it\",\n  \"teamName\": \"OcarinaDevs\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/invitations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "invitations"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Visualizza Inviti Ricevuti (Bob)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "bob@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invitations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "invitations"]
+            }
+          }
+        },
+        {
+          "name": "2.3 Accetta Invito (Bob)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "bob@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invitations/OcarinaDevs/accept",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "invitations", "OcarinaDevs", "accept"]
+            }
+          }
+        },
+        {
+          "name": "2.4 Rifiuta Invito (Bob)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "bob@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/invitations/OcarinaDevs/decline",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "invitations", "OcarinaDevs", "decline"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Richieste di Supporto",
+      "item": [
+        {
+          "name": "3.1 Richiedi Call di Supporto (Team Leader Alice)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "alice@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hackathonId\": 1,\n  \"mentorEmail\": \"mentor1@hackhub.it\",\n  \"date\": \"2027-05-16\",\n  \"startTime\": \"10:00:00\",\n  \"endTime\": \"11:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/support-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "support-requests"]
+            }
+          }
+        },
+        {
+          "name": "3.2 Accetta Richiesta di Supporto (Mentor 1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "mentor1@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/support-requests/1/accept",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "support-requests", "1", "accept"]
+            }
+          }
+        },
+        {
+          "name": "3.3 Rifiuta con Proposta Alternativa (Mentor 1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "mentor1@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proposedDate\": \"2027-05-16\",\n  \"proposedStartTime\": \"14:00:00\",\n  \"proposedEndTime\": \"15:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/support-requests/1/decline",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "support-requests", "1", "decline"]
+            }
+          }
+        },
+        {
+          "name": "3.4 Annulla Richiesta di Supporto (Team Leader Alice)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "alice@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/support-requests/1/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "support-requests", "1", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Segnalazioni (Reports)",
+      "item": [
+        {
+          "name": "4.1 Segnala Team per Violazione (Mentor 1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "mentor1@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hackathonId\": 1,\n  \"teamName\": \"OcarinaDevs\",\n  \"description\": \"Utilizzo di codice non dichiarato durante lo sviluppo.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports"]
+            }
+          }
+        },
+        {
+          "name": "4.2 Valuta Segnalazione (Organizer)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "organizer@hackhub.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accepted\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Test Controlli & Errori (Demo Sicurezza)",
+      "item": [
+        {
+          "name": "5.1 Accesso Non Autorizzato (401 senza credenziali)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons"]
+            }
+          }
+        },
+        {
+          "name": "5.2 Utente Semplice Tenta di Creare Hackathon (Access Denied)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "alice@studenti.unicam.it", "type": "string" },
+                { "key": "password", "value": "password123", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hackathon Abusivo\",\n  \"location\": \"Online\",\n  \"subscriptionDeadline\": \"2027-06-01\",\n  \"startDate\": \"2027-06-10\",\n  \"endDate\": \"2027-06-12\",\n  \"maxTeamSize\": 3,\n  \"requirements\": \"Test\",\n  \"prize\": 500.0,\n  \"judgeEmail\": \"judge@hackhub.it\",\n  \"mentorsEmails\": [\"mentor1@hackhub.it\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hackathons",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hackathons"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
