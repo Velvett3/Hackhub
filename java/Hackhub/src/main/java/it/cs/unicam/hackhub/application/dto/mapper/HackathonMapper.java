@@ -29,8 +29,8 @@ public class HackathonMapper {
         );
     }
 
-    public AssignedHackathonResponse hackathonToAssignedHackathon(Hackathon hackathon, String staffEmail) {
-        return new AssignedHackathonResponse(
+    public HackathonAssignedResponse hackathonToAssignedHackathon(Hackathon hackathon, String staffEmail) {
+        return new HackathonAssignedResponse(
                 hackathon.getId(),
                 hackathon.getName(),
                 hackathon.getSubscriptionDeadline(),

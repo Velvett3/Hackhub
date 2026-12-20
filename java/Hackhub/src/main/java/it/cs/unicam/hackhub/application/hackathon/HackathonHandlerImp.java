@@ -125,7 +125,7 @@ public class HackathonHandlerImp implements HackathonHandler {
     }
 
     @Override
-    public List<AssignedHackathonResponse> getAssignedHackathons(String staffEmail) {
+    public List<HackathonAssignedResponse> getAssignedHackathons(String staffEmail) {
         return hackathonRepository.findAllWhereIsStaff(staffEmail).stream()
                 .map(h -> hackathonMapper.hackathonToAssignedHackathon(h, staffEmail))
                 .toList();
@@ -157,7 +157,7 @@ public class HackathonHandlerImp implements HackathonHandler {
 
     private void checkStaffAlreadyPresent(List<String> mentorsList, Hackathon hackathon) {
         for (String email : mentorsList) {
-            if (hackathon.isStaff(email)) {
+            if (hackathon.containsStaff(email)) {
                 throw new IllegalArgumentException("Staff member already assigned to this hackathon: " + email);
             }
         }
@@ -174,8 +174,8 @@ public class HackathonHandlerImp implements HackathonHandler {
     private void checkLogicDateOrder(CreateHackathonCommand request) {
         if (request.subscriptionDeadline() != null
                 && request.hackathonPeriod() != null
-                && request.hackathonPeriod().getStartDate() != null
-                && request.subscriptionDeadline().isAfter(request.hackathonPeriod().getStartDate())) {
+                && request.hackathonPeriod().startDate() != null
+                && request.subscriptionDeadline().isAfter(request.hackathonPeriod().startDate())) {
             throw new IllegalArgumentException("Subscription deadline must precede hackathon start date");
         }
     }

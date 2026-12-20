@@ -16,21 +16,21 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity> handleBadRequest(IllegalArgumentException ex) {
+    public ResponseEntity handleBadRequest(IllegalArgumentException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("error", ex.getMessage() != null ? ex.getMessage() : "Invalid request"));
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity> handleForbidden(AccessDeniedException ex) {
+    public ResponseEntity handleForbidden(AccessDeniedException ex) {
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
                 .body(Map.of("error", ex.getMessage() != null ? ex.getMessage() : "Access denied"));
     }
 
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity> handleConflict(IllegalStateException ex) {
+    public ResponseEntity handleConflict(IllegalStateException ex) {
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(Map.of("error", ex.getMessage() != null ? ex.getMessage() : "Operation not allowed in current state"));

@@ -32,7 +32,7 @@ public class HackathonController {
     }
 
     @PostMapping
-    public ResponseEntity> createHackathon(@RequestBody CreateHackathonRequest request,
+    public ResponseEntity createHackathon(@RequestBody CreateHackathonRequest request,
                                            Principal principal) {
         String organizerEmail = extractAuthenticatedEmail(principal);
         CreateHackathonCommand command = new CreateHackathonCommand(
@@ -62,7 +62,7 @@ public class HackathonController {
     }
 
     @GetMapping("/assigned")
-    public ResponseEntity<List<AssignedHackathonResponse>> getAssignedHackathons(Principal principal) {
+    public ResponseEntity<List<HackathonAssignedResponse>> getAssignedHackathons(Principal principal) {
         String staffEmail = extractAuthenticatedEmail(principal);
         return ResponseEntity.ok(hackathonHandler.getAssignedHackathons(staffEmail));
     }
@@ -79,7 +79,7 @@ public class HackathonController {
     }
 
     @PatchMapping("/{hackathonId}/mentors")
-    public ResponseEntity> addMentors(@PathVariable Long hackathonId,
+    public ResponseEntity addMentors(@PathVariable Long hackathonId,
                                       @RequestBody AddMentorsRequest request,
                                       Principal principal) {
         String organizerEmail = extractAuthenticatedEmail(principal);
@@ -92,7 +92,7 @@ public class HackathonController {
     }
 
     @PatchMapping("/{hackathonId}/winner")
-    public ResponseEntity> declareWinner(@PathVariable Long hackathonId,
+    public ResponseEntity declareWinner(@PathVariable Long hackathonId,
                                          @RequestBody DeclareWinnerRequest request,
                                          Principal principal) {
         String organizerEmail = extractAuthenticatedEmail(principal);

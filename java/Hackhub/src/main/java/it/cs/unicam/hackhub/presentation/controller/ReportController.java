@@ -22,7 +22,7 @@ public class ReportController {
     }
 
     @PostMapping
-    public ResponseEntity> reportTeam(@RequestBody ReportTeamRequest request,
+    public ResponseEntity reportTeam(@RequestBody ReportTeamRequest request,
                                       Principal principal) {
         String mentorEmail = extractAuthenticatedEmail(principal);
         String message = reportHandler.reportTeam(
@@ -35,7 +35,7 @@ public class ReportController {
     }
 
     @PatchMapping("/{reportId}")
-    public ResponseEntity> handleReport(@PathVariable Long reportId,
+    public ResponseEntity handleReport(@PathVariable Long reportId,
                                         @RequestBody HandleReportRequest request,
                                         Principal principal) {
         String organizerEmail = extractAuthenticatedEmail(principal);

@@ -1,6 +1,5 @@
 package it.cs.unicam.hackhub.application.invitation;
 
-import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import it.cs.unicam.hackhub.application.dto.response.InvitoResponse;
@@ -21,18 +20,26 @@ import java.util.stream.Collectors;
 
 @Service
 @Primary
-@AllArgsConstructor
-public class InvitationHandlerImpl implements InvitationHandler {
+public class InvitationHandlerImp implements InvitationHandler {
 
     private final UserRepository userRepository;
     private final InvitationRepository invitationRepository;
     private final TeamRepository teamRepository;
     private final HackathonRepository hackathonRepository;
 
+    public InvitationHandlerImp(UserRepository userRepository,
+                                 InvitationRepository invitationRepository,
+                                 TeamRepository teamRepository,
+                                 HackathonRepository hackathonRepository) {
+        this.userRepository = userRepository;
+        this.invitationRepository = invitationRepository;
+        this.teamRepository = teamRepository;
+        this.hackathonRepository = hackathonRepository;
+    }
+
     @Override
     public String inviteUser(String userId, String teamMember) {
-
-        if(!validateEmail(userId)) {
+        if (!validateEmail(userId)) {
             throw new IllegalArgumentException("Invalid email address");
         }
 
@@ -40,12 +47,11 @@ public class InvitationHandlerImpl implements InvitationHandler {
         User teamUser = getUser(teamMember);
         Team team = teamUser.getTeam();
 
-        if(invitationRepository.existsById(new InvitationId(team, user))) {
+        if (invitationRepository.existsById(new InvitationId(team, user))) {
             throw new IllegalArgumentException("Invitation already exists");
         }
 
         Invitation invitation = new Invitation(LocalDate.now(), team, user);
-
         invitationRepository.save(invitation);
 
         return "Invitation saved";
@@ -53,19 +59,17 @@ public class InvitationHandlerImpl implements InvitationHandler {
 
     @Override
     public String acceptInvitation(String userEmail, String teamName) {
-
         User user = getUser(userEmail);
         Team team = getTeam(teamName);
         InvitationId invitationId = new InvitationId(team, user);
 
         Invitation invitation = findInvitation(invitationId);
 
-        if(hackathonRepository.inActiveHackathon(invitation.getId().getTeam())) {
+        if (hackathonRepository.inActiveHackathon(invitation.getId().getTeam())) {
             throw new IllegalArgumentException("Can't accept, team in a active hackathon");
         }
 
         invitation.accept();
-
         invitationRepository.delete(invitation);
 
         return "Invitation accepted";
@@ -73,22 +77,20 @@ public class InvitationHandlerImpl implements InvitationHandler {
 
     @Override
     public String declineInvitation(String userEmail, String teamName) {
-
         User user = getUser(userEmail);
         Team team = getTeam(teamName);
         InvitationId invitationId = new InvitationId(team, user);
 
         Invitation invitation = findInvitation(invitationId);
-
         invitationRepository.delete(invitation);
 
         return "Invitation deleted";
     }
 
     @Override
-    public List<InvitationResponse> getInvitations(String userId) {
+    public List<InvitoResponse> getInvitations(String userId) {
         return invitationRepository.findAll(userId).stream()
-                .map(i -> new InvitationResponse(
+                .map(i -> new InvitoResponse(
                         i.getDate(),
                         i.getId().getTeam().getName(),
                         i.getId().getReceiver().getEmail())
@@ -97,7 +99,7 @@ public class InvitationHandlerImpl implements InvitationHandler {
 
     @Override
     public void createInvitations(Team team, List<String> invitedUsers) {
-        if(invitedUsers == null || invitedUsers.isEmpty()) return;
+        if (invitedUsers == null || invitedUsers.isEmpty()) return;
 
         List<User> users = userRepository.findAllById(invitedUsers);
 
@@ -109,8 +111,8 @@ public class InvitationHandlerImpl implements InvitationHandler {
     }
 
     private boolean validateEmail(String email) {
-        Pattern pattern = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@"+"(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$");
-        if(email == null || email.isEmpty()) return false;
+        Pattern pattern = Pattern.compile("^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@" + "(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$");
+        if (email == null || email.isEmpty()) return false;
 
         Matcher matcher = pattern.matcher(email);
         return matcher.matches();
@@ -119,7 +121,7 @@ public class InvitationHandlerImpl implements InvitationHandler {
     private Invitation findInvitation(InvitationId invitationId) {
         Invitation invitation = invitationRepository.findById(invitationId).orElse(null);
 
-        if(invitation == null) {
+        if (invitation == null) {
             throw new IllegalArgumentException("Invitation not found");
         }
 
@@ -129,7 +131,7 @@ public class InvitationHandlerImpl implements InvitationHandler {
     private User getUser(String email) {
         User user = userRepository.findById(email).orElse(null);
 
-        if(user == null) {
+        if (user == null) {
             throw new IllegalArgumentException("User not found");
         }
 
@@ -138,7 +140,7 @@ public class InvitationHandlerImpl implements InvitationHandler {
 
     private Team getTeam(String teamName) {
         Team team = teamRepository.findById(teamName).orElse(null);
-        if(team == null) {
+        if (team == null) {
             throw new IllegalArgumentException("Team not found");
         }
 

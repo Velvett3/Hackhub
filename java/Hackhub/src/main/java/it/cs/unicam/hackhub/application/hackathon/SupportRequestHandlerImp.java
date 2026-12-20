@@ -157,9 +157,7 @@ public class SupportRequestHandlerImp implements SupportRequestHandler {
     }
 
     private void validateDateWithinHackathon(LocalDate date, Hackathon hackathon) {
-        if (date == null ||
-                date.isBefore(hackathon.getHackathonPeriod().getStartDate()) ||
-                date.isAfter(hackathon.getHackathonPeriod().getEndDate())) {
+        if (date == null || !hackathon.getHackathonPeriod().isWithinPeriod(date)) {
             throw new IllegalArgumentException("Date must be within the hackathon period");
         }
     }
