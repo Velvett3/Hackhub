@@ -1,19 +1,16 @@
-package unicam.hackhub.presentation.controller;
+package it.cs.unicam.hackhub.presentation.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
-import unicam.hackhub.application.hackathon.ReportHandler;
-import unicam.hackhub.presentation.dto.request.HandleReportRequest;
-import unicam.hackhub.presentation.dto.request.ReportTeamRequest;
+import it.cs.unicam.hackhub.application.hackathon.ReportHandler;
+import it.cs.unicam.hackhub.presentation.dto.request.HandleReportRequest;
+import it.cs.unicam.hackhub.presentation.dto.request.ReportTeamRequest;
 
 import java.security.Principal;
 import java.util.Map;
 
-/**
- * REST controller exposing endpoints for submitting and evaluating team violation reports.
- */
 @RestController
 @RequestMapping("/api/reports")
 public class ReportController {
