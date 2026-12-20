@@ -21,14 +21,14 @@ public interface JpaHackathonRepository extends JpaRepository<Hackathon, Long>, 
            SELECT CASE WHEN COUNT(h) > 0 THEN true ELSE false END
            FROM Hackathon h
            WHERE :team MEMBER OF h.teams
-             AND h.status.currentState <> it.cs.unicam.hackhub.domain.hackathon.model.state.HackathonStatus$HackathonStateType.ENDED
+             AND h.status.currentState <> 'ENDED'
            """)
     boolean inActiveHackathon(@Param("team") Team team);
 
     @Override
     @Query("""
            SELECT h FROM Hackathon h
-           WHERE h.status.currentState <> unicam.hackhub.domain.hackathon.model.state.HackathonStatus$HackathonStateType.ENDED
+           WHERE h.status.currentState <> 'ENDED'
            """)
     List<Hackathon> findPublicHackathons();
 
