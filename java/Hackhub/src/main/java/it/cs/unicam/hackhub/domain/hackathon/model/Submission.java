@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.hackathon.model;
+package it.cs.unicam.hackhub.domain.hackathon.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;

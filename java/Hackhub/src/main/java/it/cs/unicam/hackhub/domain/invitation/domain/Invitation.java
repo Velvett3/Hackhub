@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.invitation.domain;
+package it.cs.unicam.hackhub.domain.invitation.domain;
 
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -6,8 +6,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.user.model.User;
 
 import java.time.LocalDate;
 

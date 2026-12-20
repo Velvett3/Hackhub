@@ -1,4 +1,7 @@
+package it.cs.unicam.hackhub.application.dto.command;
 
+import java.time.LocalDate;
+import java.util.List;
 
 public record CreaHackathonCommand(
         String nome,
@@ -10,4 +13,4 @@ public record CreaHackathonCommand(
         String emailOrganizzatore,
         List<String> emailGiudici,
         List<String> emailMentori
-)
+){}

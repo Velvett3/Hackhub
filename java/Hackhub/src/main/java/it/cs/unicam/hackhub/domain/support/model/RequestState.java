@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.support.model;
+package it.cs.unicam.hackhub.domain.support.model;
 
 public enum RequestState {
         PENDING,

@@ -1,4 +1,4 @@
-package unicam.hackhub.presentation.exception;
+package it.cs.unicam.hackhub.presentation.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

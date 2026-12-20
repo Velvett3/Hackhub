@@ -1,12 +1,12 @@
-package unicam.hackhub.presentation.controller;
+package it.cs.unicam.hackhub.presentation.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
-import unicam.hackhub.application.support.SupportRequestHandler;
-import unicam.hackhub.presentation.dto.request.CreateSupportRequest;
-import unicam.hackhub.presentation.dto.request.DeclineSupportRequest;
+import it.cs.unicam.hackhub.application.hackathon.SupportRequestHandler;
+import it.cs.unicam.hackhub.presentation.dto.request.CreateSupportRequest;
+import it.cs.unicam.hackhub.presentation.dto.request.DeclineSupportRequest;
 
 import java.security.Principal;
 import java.util.Map;
@@ -26,7 +26,7 @@ public class SupportRequestController {
     }
 
     @PostMapping
-    public ResponseEntity> requestSupport(@RequestBody CreateSupportRequest request,
+    public ResponseEntity requestSupport(@RequestBody CreateSupportRequest request,
                                           Principal principal) {
         String userEmail = extractAuthenticatedEmail(principal);
         String message = supportRequestHandler.requestSupport(
@@ -41,7 +41,7 @@ public class SupportRequestController {
     }
 
     @PatchMapping("/{requestId}/accept")
-    public ResponseEntity> acceptSupportRequest(@PathVariable Long requestId,
+    public ResponseEntity acceptSupportRequest(@PathVariable Long requestId,
                                                 Principal principal) {
         String mentorEmail = extractAuthenticatedEmail(principal);
         String callLink = supportRequestHandler.acceptSupportRequest(mentorEmail, requestId);
@@ -49,7 +49,7 @@ public class SupportRequestController {
     }
 
     @PatchMapping("/{requestId}/decline")
-    public ResponseEntity> declineSupportRequest(
+    public ResponseEntity declineSupportRequest(
             @PathVariable Long requestId,
             @RequestBody(required = false) DeclineSupportRequest request,
             Principal principal) {
@@ -65,7 +65,7 @@ public class SupportRequestController {
     }
 
     @PatchMapping("/{requestId}/cancel")
-    public ResponseEntity> cancelSupportRequest(@PathVariable Long requestId,
+    public ResponseEntity cancelSupportRequest(@PathVariable Long requestId,
                                                 Principal principal) {
         String userEmail = extractAuthenticatedEmail(principal);
         String message = supportRequestHandler.cancelSupportRequest(userEmail, requestId);

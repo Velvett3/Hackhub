@@ -1,21 +1,21 @@
-package unicam.hackhub.application.support;
+package it.cs.unicam.hackhub.application.hackathon;
 
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-import unicam.hackhub.application.calendar.CalendarHandler;
-import unicam.hackhub.domain.hackathon.model.Hackathon;
-import unicam.hackhub.domain.hackathon.repository.HackathonRepository;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.staff.repository.StaffRepository;
-import unicam.hackhub.domain.support.model.RequestState;
-import unicam.hackhub.domain.support.model.SupportRequest;
-import unicam.hackhub.domain.support.repository.SupportRequestRepository;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.user.model.User;
-import unicam.hackhub.domain.user.repository.UserRepository;
-import unicam.hackhub.domain.utils.TimeRange;
+import it.cs.unicam.hackhub.application.calendar.CalendarHandler;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.staff.repository.StaffRepository;
+import it.cs.unicam.hackhub.domain.support.model.RequestState;
+import it.cs.unicam.hackhub.domain.support.model.SupportRequest;
+import it.cs.unicam.hackhub.domain.support.repository.SupportRequestRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.user.repository.UserRepository;
+import it.cs.unicam.hackhub.domain.utils.TimeRange;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

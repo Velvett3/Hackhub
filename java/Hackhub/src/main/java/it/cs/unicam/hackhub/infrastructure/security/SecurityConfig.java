@@ -1,4 +1,4 @@
-package unicam.hackhub.infrastructure.security;
+package it.cs.unicam.hackhub.infrastructure.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,8 +12,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import unicam.hackhub.domain.staff.repository.StaffRepository;
-import unicam.hackhub.domain.user.repository.UserRepository;
+import it.cs.unicam.hackhub.domain.staff.repository.StaffRepository;
+import it.cs.unicam.hackhub.domain.user.repository.UserRepository;
 
 /**
  * Spring Security configuration authenticating platform users and staff members

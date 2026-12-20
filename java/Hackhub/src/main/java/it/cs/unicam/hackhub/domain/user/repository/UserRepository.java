@@ -1,9 +1,9 @@
-package unicam.hackhub.domain.user.repository;
+package it.cs.unicam.hackhub.domain.user.repository;
 
-import unicam.hackhub.domain.user.model.User;
-import unicam.hackhub.domain.utils.repository.Delete;
-import unicam.hackhub.domain.utils.repository.Find;
-import unicam.hackhub.domain.utils.repository.Save;
+import it.cs.unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.utils.repository.Delete;
+import it.cs.unicam.hackhub.domain.utils.repository.Find;
+import it.cs.unicam.hackhub.domain.utils.repository.Save;
 
 public interface UserRepository extends
         Save<User>, Find<User, String>, Delete<User> {

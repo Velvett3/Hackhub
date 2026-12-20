@@ -1,4 +1,4 @@
-package unicam.hackhub.application.dto.response;
+package it.cs.unicam.hackhub.application.dto.response;
 
 public record ReportResponse(
         Long reportId,

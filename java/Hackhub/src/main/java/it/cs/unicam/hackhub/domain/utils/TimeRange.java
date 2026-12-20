@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.utils;
+package it.cs.unicam.hackhub.domain.utils;
 
 import jakarta.persistence.Embeddable;
 import lombok.Getter;

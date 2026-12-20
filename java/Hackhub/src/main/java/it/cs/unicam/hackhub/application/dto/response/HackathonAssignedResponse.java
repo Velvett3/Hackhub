@@ -1,12 +1,12 @@
-package unicam.hackhub.application.dto.response;
+package it.cs.unicam.hackhub.application.dto.response;
 
-import unicam.hackhub.domain.hackathon.model.state.HackathonStatus;
-import unicam.hackhub.domain.utils.Period;
+import it.cs.unicam.hackhub.domain.hackathon.model.state.HackathonStatus;
+import it.cs.unicam.hackhub.domain.utils.Period;
 
 import java.time.LocalDate;
 import java.util.List;
 
-public record AssignedHackathonResponse(
+public record HackathonAssignedResponse(
         Long id,
         String name,
         LocalDate subscriptionDeadline,

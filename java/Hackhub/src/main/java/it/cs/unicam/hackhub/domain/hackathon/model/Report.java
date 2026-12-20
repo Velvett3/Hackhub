@@ -1,9 +1,9 @@
-package unicam.hackhub.domain.hackathon.model;
+package it.cs.unicam.hackhub.domain.hackathon.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.team.model.Team;
 
 @Getter
 @Setter

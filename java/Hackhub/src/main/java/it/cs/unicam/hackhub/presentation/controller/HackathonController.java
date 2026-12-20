@@ -1,17 +1,17 @@
-package unicam.hackhub.presentation.controller;
+package it.cs.unicam.hackhub.presentation.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
-import unicam.hackhub.application.dto.command.CreateHackathonCommand;
-import unicam.hackhub.application.dto.response.AssignedHackathonResponse;
-import unicam.hackhub.application.dto.response.HackathonResponse;
-import unicam.hackhub.application.hackathon.HackathonHandler;
-import unicam.hackhub.domain.utils.Period;
-import unicam.hackhub.presentation.dto.request.AddMentorsRequest;
-import unicam.hackhub.presentation.dto.request.CreateHackathonRequest;
-import unicam.hackhub.presentation.dto.request.DeclareWinnerRequest;
+import it.cs.unicam.hackhub.application.dto.command.CreateHackathonCommand;
+import it.cs.unicam.hackhub.application.dto.response.HackathonAssignedResponse;
+import it.cs.unicam.hackhub.application.dto.response.HackathonResponse;
+import it.cs.unicam.hackhub.application.hackathon.HackathonHandler;
+import it.cs.unicam.hackhub.domain.utils.Period;
+import it.cs.unicam.hackhub.presentation.dto.request.AddMentorsRequest;
+import it.cs.unicam.hackhub.presentation.dto.request.CreateHackathonRequest;
+import it.cs.unicam.hackhub.presentation.dto.request.DeclareWinnerRequest;
 
 import java.security.Principal;
 import java.util.List;

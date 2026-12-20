@@ -1,11 +1,11 @@
-package unicam.hackhub.domain.hackathon.model;
+package it.cs.unicam.hackhub.domain.hackathon.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import unicam.hackhub.domain.hackathon.model.state.*;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.utils.Period;
+import it.cs.unicam.hackhub.domain.hackathon.model.state.*;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.utils.Period;
 
 import java.time.LocalDate;
 import java.util.*;

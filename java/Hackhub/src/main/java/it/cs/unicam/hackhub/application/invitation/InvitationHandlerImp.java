@@ -1,17 +1,17 @@
-package unicam.hackhub.application.invitation;
+package it.cs.unicam.hackhub.application.invitation;
 
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
-import unicam.hackhub.application.dto.response.InvitationResponse;
-import unicam.hackhub.domain.hackathon.repository.HackathonRepository;
-import unicam.hackhub.domain.invitation.domain.Invitation;
-import unicam.hackhub.domain.invitation.domain.InvitationId;
-import unicam.hackhub.domain.invitation.repository.InvitationRepository;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.team.repository.TeamRepository;
-import unicam.hackhub.domain.user.model.User;
-import unicam.hackhub.domain.user.repository.UserRepository;
+import it.cs.unicam.hackhub.application.dto.response.InvitoResponse;
+import it.cs.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
+import it.cs.unicam.hackhub.domain.invitation.domain.Invitation;
+import it.cs.unicam.hackhub.domain.invitation.domain.InvitationId;
+import it.cs.unicam.hackhub.domain.invitation.repository.InvitationRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.team.repository.TeamRepository;
+import it.cs.unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.user.repository.UserRepository;
 
 import java.time.LocalDate;
 import java.util.List;

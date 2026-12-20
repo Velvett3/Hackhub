@@ -1,17 +1,17 @@
-package unicam.hackhub.application.hackathon;
+package it.cs.unicam.hackhub.application.hackathon;
 
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-import unicam.hackhub.domain.hackathon.model.Hackathon;
-import unicam.hackhub.domain.hackathon.model.Report;
-import unicam.hackhub.domain.hackathon.repository.HackathonRepository;
-import unicam.hackhub.domain.hackathon.repository.ReportRepository;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.staff.repository.StaffRepository;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.team.repository.TeamRepository;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.hackathon.model.Report;
+import it.cs.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
+import it.cs.unicam.hackhub.domain.hackathon.repository.ReportRepository;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.staff.repository.StaffRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.team.repository.TeamRepository;
 
 /**
  * Default implementation of {@link ReportHandler}.

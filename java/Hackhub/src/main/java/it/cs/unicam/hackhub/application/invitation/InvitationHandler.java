@@ -1,7 +1,7 @@
-package unicam.hackhub.application.invitation;
+package it.cs.unicam.hackhub.application.invitation;
 
-import unicam.hackhub.application.dto.response.InvitationResponse;
-import unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.application.dto.response.InvitoResponse;
+import it.cs.unicam.hackhub.domain.team.model.Team;
 
 import java.util.List;
 
@@ -38,9 +38,9 @@ public interface InvitationHandler {
      * Retrieves all invitations (pending, accepted, declined) for a given user.
      *
      * @param userId the identifier of the user whose invitations are requested
-     * @return a list of {@link InvitationResponse} DTOs representing the invitations
+     * @return a list of {@link InvitoResponse} DTOs representing the invitations
      */
-    List<InvitationResponse> getInvitations(String userId);
+    List<InvitoResponse> getInvitations(String userId);
 
     /**
      * Create bulk invitations

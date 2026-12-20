@@ -1,10 +1,10 @@
-package unicam.hackhub.domain.team.model;
+package it.cs.unicam.hackhub.domain.team.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.user.model.User;
 
 import java.util.HashSet;
 import java.util.Objects;

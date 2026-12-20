@@ -1,4 +1,4 @@
-package unicam.hackhub.application.hackathon;
+package it.cs.unicam.hackhub.application.hackathon;
 
 /**
  * Application service interface for managing team reports (segnalazioni)

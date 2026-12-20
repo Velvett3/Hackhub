@@ -1,9 +1,9 @@
-package unicam.hackhub.domain.support.repository;
+package it.cs.unicam.hackhub.domain.support.repository;
 
-import unicam.hackhub.domain.support.model.SupportRequest;
-import unicam.hackhub.domain.utils.repository.Find;
-import unicam.hackhub.domain.utils.repository.FindWhereIsStaff;
-import unicam.hackhub.domain.utils.repository.Save;
+import it.cs.unicam.hackhub.domain.support.model.SupportRequest;
+import it.cs.unicam.hackhub.domain.utils.repository.Find;
+import it.cs.unicam.hackhub.domain.utils.repository.FindWhereIsStaff;
+import it.cs.unicam.hackhub.domain.utils.repository.Save;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -1,8 +1,8 @@
-package unicam.hackhub.application.hackathon;
+package it.cs.unicam.hackhub.application.hackathon;
 
-import unicam.hackhub.application.dto.command.CreateHackathonCommand;
-import unicam.hackhub.application.dto.response.AssignedHackathonResponse;
-import unicam.hackhub.application.dto.response.HackathonResponse;
+import it.cs.unicam.hackhub.application.dto.command.CreateHackathonCommand;
+import it.cs.unicam.hackhub.application.dto.response.HackathonAssignedResponse;
+import it.cs.unicam.hackhub.application.dto.response.HackathonResponse;
 
 import java.util.List;
 
@@ -63,9 +63,9 @@ public interface HackathonHandler {
      * Retrieves hackathons assigned to a specific staff member (organizer, judge, or mentor).
      *
      * @param staffEmail email address of the staff member
-     * @return list of {@link AssignedHackathonResponse} items
+     * @return list of {@link HackathonAssignedResponse} items
      */
-    List<AssignedHackathonResponse> getAssignedHackathons(String staffEmail);
+    List<HackathonAssignedResponse> getAssignedHackathons(String staffEmail);
 
     /**
      * Retrieves hackathons in which a specific user is participating through a team.

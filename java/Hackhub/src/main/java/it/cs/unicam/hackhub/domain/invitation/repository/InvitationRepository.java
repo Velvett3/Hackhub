@@ -1,10 +1,10 @@
-package unicam.hackhub.domain.invitation.repository;
+package it.cs.unicam.hackhub.domain.invitation.repository;
 
-import unicam.hackhub.domain.invitation.domain.Invitation;
-import unicam.hackhub.domain.invitation.domain.InvitationId;
-import unicam.hackhub.domain.utils.repository.Delete;
-import unicam.hackhub.domain.utils.repository.Find;
-import unicam.hackhub.domain.utils.repository.Save;
+import it.cs.unicam.hackhub.domain.invitation.domain.Invitation;
+import it.cs.unicam.hackhub.domain.invitation.domain.InvitationId;
+import it.cs.unicam.hackhub.domain.utils.repository.Delete;
+import it.cs.unicam.hackhub.domain.utils.repository.Find;
+import it.cs.unicam.hackhub.domain.utils.repository.Save;
 
 import java.util.List;
 

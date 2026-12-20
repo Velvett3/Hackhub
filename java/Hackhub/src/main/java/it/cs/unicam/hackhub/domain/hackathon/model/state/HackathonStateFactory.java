@@ -1,6 +1,6 @@
-package unicam.hackhub.domain.hackathon.model.state;
+package it.cs.unicam.hackhub.domain.hackathon.model.state;
 
-import unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
 
 public class HackathonStateFactory {
 

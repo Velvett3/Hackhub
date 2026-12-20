@@ -1,6 +1,6 @@
-package unicam.hackhub.application.dto.command;
+package it.cs.unicam.hackhub.application.dto.command;
 
-import unicam.hackhub.domain.utils.Period;
+import it.cs.unicam.hackhub.domain.utils.Period;
 
 import java.time.LocalDate;
 import java.util.List;

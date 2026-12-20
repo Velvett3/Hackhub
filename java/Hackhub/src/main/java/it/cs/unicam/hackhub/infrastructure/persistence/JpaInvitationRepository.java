@@ -1,12 +1,12 @@
-package unicam.hackhub.infrastructure.persistence;
+package it.cs.unicam.hackhub.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import unicam.hackhub.domain.invitation.domain.Invitation;
-import unicam.hackhub.domain.invitation.domain.InvitationId;
-import unicam.hackhub.domain.invitation.repository.InvitationRepository;
+import it.cs.unicam.hackhub.domain.invitation.domain.Invitation;
+import it.cs.unicam.hackhub.domain.invitation.domain.InvitationId;
+import it.cs.unicam.hackhub.domain.invitation.repository.InvitationRepository;
 
 import java.util.List;
 

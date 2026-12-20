@@ -1,4 +1,4 @@
-package unicam.hackhub.presentation.dto.request;
+package it.cs.unicam.hackhub.presentation.dto.request;
 
 import java.time.LocalDate;
 import java.util.List;

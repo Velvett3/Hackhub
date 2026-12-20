@@ -1,8 +1,8 @@
-package unicam.hackhub.infrastructure.calendar;
+package it.cs.unicam.hackhub.infrastructure.calendar;
 
 import org.springframework.stereotype.Component;
-import unicam.hackhub.application.calendar.CalendarHandler;
-import unicam.hackhub.domain.utils.TimeRange;
+import it.cs.unicam.hackhub.application.calendar.CalendarHandler;
+import it.cs.unicam.hackhub.domain.utils.TimeRange;
 
 import java.time.LocalDate;
 import java.util.UUID;

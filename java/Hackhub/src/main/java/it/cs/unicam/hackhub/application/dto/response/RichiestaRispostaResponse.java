@@ -1,10 +1,10 @@
-package unicam.hackhub.application.dto.response;
+package it.cs.unicam.hackhub.application.dto.response;
 
-import unicam.hackhub.domain.utils.TimeRange;
+import it.cs.unicam.hackhub.domain.utils.TimeRange;
 
 import java.time.LocalDate;
 
-public record SupportRequestResponse(
+public record RichiestaRispostaResponse(
         Long id,
         String team,
         Long hackathonId,

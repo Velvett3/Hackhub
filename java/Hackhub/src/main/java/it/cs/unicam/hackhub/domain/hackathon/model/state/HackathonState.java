@@ -1,8 +1,8 @@
-package unicam.hackhub.domain.hackathon.model.state;
+package it.cs.unicam.hackhub.domain.hackathon.model.state;
 
-import unicam.hackhub.domain.hackathon.model.Report;
-import unicam.hackhub.domain.hackathon.model.Submission;
-import unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.hackathon.model.Report;
+import it.cs.unicam.hackhub.domain.hackathon.model.Submission;
+import it.cs.unicam.hackhub.domain.team.model.Team;
 
 public interface HackathonState {
 

@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.utils.repository;
+package it.cs.unicam.hackhub.domain.utils.repository;
 
 import java.util.List;
 import java.util.Optional;

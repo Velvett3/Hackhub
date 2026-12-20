@@ -1,11 +1,11 @@
-package unicam.hackhub.domain.staff.model;
+package it.cs.unicam.hackhub.domain.staff.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import unicam.hackhub.domain.utils.Role;
-import unicam.hackhub.domain.utils.TimeRange;
+import it.cs.unicam.hackhub.domain.utils.Role;
+import it.cs.unicam.hackhub.domain.utils.TimeRange;
 
 import java.time.LocalTime;
 

@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.hackathon.model;
+package it.cs.unicam.hackhub.domain.hackathon.model;
 
 public enum ReportStatus {
     PENDING,

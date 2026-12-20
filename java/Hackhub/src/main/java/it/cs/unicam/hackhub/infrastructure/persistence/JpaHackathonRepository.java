@@ -1,12 +1,12 @@
-package unicam.hackhub.infrastructure.persistence;
+package it.cs.unicam.hackhub.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import unicam.hackhub.domain.hackathon.model.Hackathon;
-import unicam.hackhub.domain.hackathon.repository.HackathonRepository;
-import unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public interface JpaHackathonRepository extends JpaRepository<Hackathon, Long>, 
            SELECT CASE WHEN COUNT(h) > 0 THEN true ELSE false END
            FROM Hackathon h
            WHERE :team MEMBER OF h.teams
-             AND h.status.currentState <> unicam.hackhub.domain.hackathon.model.state.HackathonStatus$HackathonStateType.ENDED
+             AND h.status.currentState <> it.cs.unicam.hackhub.domain.hackathon.model.state.HackathonStatus$HackathonStateType.ENDED
            """)
     boolean inActiveHackathon(@Param("team") Team team);
 

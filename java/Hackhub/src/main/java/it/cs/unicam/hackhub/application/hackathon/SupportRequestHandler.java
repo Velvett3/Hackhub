@@ -1,4 +1,4 @@
-package unicam.hackhub.application.support;
+package it.cs.unicam.hackhub.application.hackathon;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

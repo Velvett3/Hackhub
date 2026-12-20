@@ -1,4 +1,4 @@
-package unicam.hackhub.application.payment;
+package it.cs.unicam.hackhub.application.payment;
 
 public interface PaymentHandler {
 

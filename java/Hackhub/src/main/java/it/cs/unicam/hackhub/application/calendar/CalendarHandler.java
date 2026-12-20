@@ -1,6 +1,6 @@
-package unicam.hackhub.application.calendar;
+package it.cs.unicam.hackhub.application.calendar;
 
-import unicam.hackhub.domain.utils.TimeRange;
+import it.cs.unicam.hackhub.domain.utils.TimeRange;
 
 import java.time.LocalDate;
 

@@ -1,11 +1,11 @@
-package unicam.hackhub.infrastructure.persistence;
+package it.cs.unicam.hackhub.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
-import unicam.hackhub.domain.hackathon.model.Report;
-import unicam.hackhub.domain.hackathon.repository.ReportRepository;
+import it.cs.unicam.hackhub.domain.hackathon.model.Report;
+import it.cs.unicam.hackhub.domain.hackathon.repository.ReportRepository;
 
 import java.util.List;
 

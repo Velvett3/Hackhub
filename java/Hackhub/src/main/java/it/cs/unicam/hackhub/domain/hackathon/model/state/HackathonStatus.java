@@ -1,4 +1,4 @@
-package unicam.hackhub.domain.hackathon.model.state;
+package it.cs.unicam.hackhub.domain.hackathon.model.state;
 
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;

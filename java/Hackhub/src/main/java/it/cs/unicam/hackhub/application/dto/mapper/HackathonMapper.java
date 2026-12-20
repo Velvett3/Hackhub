@@ -1,9 +1,11 @@
+package it.cs.unicam.hackhub.application.dto.mapper;
+
 import org.springframework.stereotype.Component;
-import unicam.hackhub.application.dto.response.AssignedHackathonResponse;
-import unicam.hackhub.application.dto.response.HackathonResponse;
-import unicam.hackhub.domain.hackathon.model.Hackathon;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.application.dto.response.HackathonAssignedResponse;
+import it.cs.unicam.hackhub.application.dto.response.HackathonResponse;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.team.model.Team;
 
 @Component("presentationHackathonMapper")
 public class HackathonMapper {

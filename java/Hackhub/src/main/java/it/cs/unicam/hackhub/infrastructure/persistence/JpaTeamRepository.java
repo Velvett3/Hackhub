@@ -1,9 +1,9 @@
-package unicam.hackhub.infrastructure.persistence;
+package it.cs.unicam.hackhub.infrastructure.persistence;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.team.repository.TeamRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.team.repository.TeamRepository;
 
 /**
  * Spring Data JPA implementation of {@link TeamRepository}.

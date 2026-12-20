@@ -1,21 +1,21 @@
-package unicam.hackhub.application.hackathon;
+package it.cs.unicam.hackhub.application.hackathon;
 
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-import unicam.hackhub.application.dto.command.CreateHackathonCommand;
-import unicam.hackhub.application.dto.mapper.HackathonMapper;
-import unicam.hackhub.application.dto.response.AssignedHackathonResponse;
-import unicam.hackhub.application.dto.response.HackathonResponse;
-import unicam.hackhub.application.payment.PaymentHandler;
-import unicam.hackhub.domain.hackathon.model.Hackathon;
-import unicam.hackhub.domain.hackathon.repository.HackathonRepository;
-import unicam.hackhub.domain.staff.model.Staff;
-import unicam.hackhub.domain.staff.repository.StaffRepository;
-import unicam.hackhub.domain.team.model.Team;
-import unicam.hackhub.domain.user.model.User;
-import unicam.hackhub.domain.user.repository.UserRepository;
+import it.cs.unicam.hackhub.application.dto.command.CreateHackathonCommand;
+import it.cs.unicam.hackhub.application.dto.mapper.HackathonMapper;
+import it.cs.unicam.hackhub.application.dto.response.HackathonAssignedResponse;
+import it.cs.unicam.hackhub.application.dto.response.HackathonResponse;
+import it.cs.unicam.hackhub.application.payment.PaymentHandler;
+import it.cs.unicam.hackhub.domain.hackathon.model.Hackathon;
+import it.cs.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
+import it.cs.unicam.hackhub.domain.staff.model.Staff;
+import it.cs.unicam.hackhub.domain.staff.repository.StaffRepository;
+import it.cs.unicam.hackhub.domain.team.model.Team;
+import it.cs.unicam.hackhub.domain.user.model.User;
+import it.cs.unicam.hackhub.domain.user.repository.UserRepository;
 
 import java.util.HashSet;
 import java.util.List;
@@ -150,13 +150,33 @@ public class HackathonHandlerImp implements HackathonHandler {
                 .toList();
     }
 
-    /**
-     * Retrieves a hackathon by its ID or throws {@link IllegalArgumentException} if missing.
-     */
     private Hackathon getHackathon(Long hackathonId) {
         return hackathonRepository.findById(hackathonId)
                 .orElseThrow(() -> new IllegalArgumentException("Hackathon not found"));
     }
 
-/**
- * Ensures none of the candidate emails are already assigned to any staff
+    private void checkStaffAlreadyPresent(List<String> mentorsList, Hackathon hackathon) {
+        for (String email : mentorsList) {
+            if (hackathon.isStaff(email)) {
+                throw new IllegalArgumentException("Staff member already assigned to this hackathon: " + email);
+            }
+        }
+    }
+
+    private void checkSelfStaff(CreateHackathonCommand request) {
+        if (request.organizerEmail().equals(request.judgeEmail())
+                || request.mentorsEmails().contains(request.organizerEmail())
+                || request.mentorsEmails().contains(request.judgeEmail())) {
+            throw new IllegalArgumentException("Organizer, judge, and mentors must be distinct users");
+        }
+    }
+
+    private void checkLogicDateOrder(CreateHackathonCommand request) {
+        if (request.subscriptionDeadline() != null
+                && request.hackathonPeriod() != null
+                && request.hackathonPeriod().getStartDate() != null
+                && request.subscriptionDeadline().isAfter(request.hackathonPeriod().getStartDate())) {
+            throw new IllegalArgumentException("Subscription deadline must precede hackathon start date");
+        }
+    }
+}

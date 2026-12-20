@@ -1,12 +1,12 @@
-package unicam.hackhub.presentation.controller;
+package it.cs.unicam.hackhub.presentation.controller;
 
+import it.cs.unicam.hackhub.application.dto.response.InvitoResponse;
+import it.cs.unicam.hackhub.application.invitation.InvitationHandler;
+import it.cs.unicam.hackhub.presentation.dto.request.InviteUserRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
-import unicam.hackhub.application.dto.response.InvitationResponse;
-import unicam.hackhub.application.invitation.InvitationHandler;
-import unicam.hackhub.presentation.dto.request.InviteUserRequest;
 
 import java.security.Principal;
 import java.util.List;
@@ -27,7 +27,7 @@ public class InvitationController {
     }
 
     @PostMapping
-    public ResponseEntity> inviteUser(@RequestBody InviteUserRequest request,
+    public ResponseEntity inviteUser(@RequestBody InviteUserRequest request,
                                       Principal principal) {
         extractAuthenticatedEmail(principal);
         String message = invitationHandler.inviteUser(request.userEmail(), request.teamName());
@@ -35,13 +35,13 @@ public class InvitationController {
     }
 
     @GetMapping
-    public ResponseEntity<List<InvitationResponse>> getInvitations(Principal principal) {
+    public ResponseEntity<List<InvitoResponse>> getInvitations(Principal principal) {
         String userEmail = extractAuthenticatedEmail(principal);
         return ResponseEntity.ok(invitationHandler.getInvitations(userEmail));
     }
 
     @PatchMapping("/{teamName}/accept")
-    public ResponseEntity> acceptInvitation(@PathVariable String teamName,
+    public ResponseEntity acceptInvitation(@PathVariable String teamName,
                                             Principal principal) {
         String userEmail = extractAuthenticatedEmail(principal);
         String message = invitationHandler.acceptInvitation(userEmail, teamName);
@@ -49,7 +49,7 @@ public class InvitationController {
     }
 
     @PatchMapping("/{teamName}/decline")
-    public ResponseEntity> declineInvitation(@PathVariable String teamName,
+    public ResponseEntity declineInvitation(@PathVariable String teamName,
                                              Principal principal) {
         String userEmail = extractAuthenticatedEmail(principal);
         String message = invitationHandler.declineInvitation(userEmail, teamName);
